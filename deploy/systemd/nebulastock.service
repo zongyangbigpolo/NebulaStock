@@ -1,0 +1,12 @@
+[Unit]
+Description=NebulaStock daily A-share selection
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/NebulaStock
+EnvironmentFile=-/opt/NebulaStock/.env
+ExecStart=/opt/NebulaStock/scripts/run_nebulastock.sh
+TimeoutStartSec=2h
+Nice=5
